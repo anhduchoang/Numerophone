@@ -34,8 +34,8 @@ It runs entirely in the browser, so it can be hosted on GitHub Pages with no ser
 - "Reel view" shows only the picture, as large as the screen allows; tap it to play or pause. Good for screen-recording on a phone or presenting.
 
 **Song library**
-- 1,561 songs in seven groups. Search by title, composer or song set (accents optional).
-- 100 short songs: children's songs, holiday and celebration, folk songs of the world, hymns and anthems, classical themes, and marches, dances and ragtime.
+- 1,564 songs in eight groups. Search by title, composer or song set (accents optional).
+- 103 short songs: children's songs, holiday and celebration, folk songs of the world, hymns and patriotic songs, national anthems, classical themes, and marches, dances and ragtime. The national anthems and their copyright basis are listed in `songs/ANTHEMS-SOURCES.md`.
 - 1,461 art songs of the 19th and early 20th century (voice and piano, full scores) by 143 composers, from Schubert, Schumann, Brahms and Fanny Hensel to Fauré and Mahler. They come from the [OpenScore Lieder Corpus](https://musescore.com/openscore-lieder-corpus), released under CC0 1.0 (`songs/LICENSE-OpenScore-Lieder-CC0.txt`). The notes are included; the lyrics are not. All composers died in 1955 or earlier. Where a score has no metronome mark, it plays at 120 BPM.
 - The art songs sit in `songs/` as a small index plus 35 packs of about 40 songs, so a pack downloads only when you pick a song from it.
 - Every song is public domain: traditional, or composed before 1929. They are written out note by note in `js/library.js` (melodies and well-known openings, not full scores). An optional simple accompaniment picks one chord per bar to fit the melody.

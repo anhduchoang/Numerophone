@@ -7,7 +7,7 @@ var MMV = window.MMV || (window.MMV = {});
 
 MMV.LIBRARY = (function () {
   'use strict';
-  var KIDS = 'Children’s songs', HOLI = 'Holiday and celebration', FOLK = 'Folk songs of the world', HYMN = 'Hymns and anthems', CLAS = 'Classical themes', DANCE = 'Marches, dances and ragtime';
+  var KIDS = 'Children’s songs', HOLI = 'Holiday and celebration', FOLK = 'Folk songs of the world', HYMN = 'Hymns and patriotic songs', CLAS = 'Classical themes', DANCE = 'Marches, dances and ragtime', ANTH = 'National anthems';
   function rep(s, n) { var o = []; for (var i = 0; i < n; i++) o.push(s); return o.join(' '); }
   function arp(notes, times, dur) { return rep(notes.split(' ').map(function (n) { return n + ':' + dur; }).join(' '), times); }
 
@@ -125,17 +125,17 @@ MMV.LIBRARY = (function () {
       'D4 G4:2 B4:0.5 G4:0.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:0.5 G4:0.5 B4:2 A4 D5:3 r:2 B4 D5:2 B4:0.5 G4:0.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:0.5 G4:0.5 B4:2 A4 G4:3'],
     ['Old Hundredth (Doxology)', 'Louis Bourgeois (Genevan Psalter, 1551)', HYMN, 88, '4/4', 'G', 0,
       'G4:2 G4 F#4 E4 D4 G4 A4 B4:2 B4 B4 B4 A4 G4 C5 B4 A4:2 G4 A4 B4 A4 G4 E4 F#4 G4:2 D5 B4 G4 A4 C5 B4 A4 G4:2'],
-    ['Emperor’s Hymn (Gott erhalte)', 'Joseph Haydn (1797)', HYMN, 80, '4/4', 'G', 0,
+    ['Germany: Das Lied der Deutschen (Emperor’s Hymn, Gott erhalte)', 'Joseph Haydn (1797)', ANTH, 80, '4/4', 'G', 0,
       'G4:1.5 A4:0.5 B4 A4 C5 B4 A4:0.5 F#4:0.5 G4 E5 D5 C5 B4 A4 B4:0.5 G4:0.5 D5:2 G4:1.5 A4:0.5 B4 A4 C5 B4 A4:0.5 F#4:0.5 G4 E5 D5 C5 B4 A4 B4:0.5 G4:0.5 D5:2'],
     ['America the Beautiful', 'Samuel A. Ward (1882)', HYMN, 100, '4/4', 'C', 1,
       'G4 G4:1.5 E4:0.5 E4 G4 G4:1.5 D4:0.5 D4 E4 F4 G4 A4 B4 G4:3 G4 G4:1.5 E4:0.5 E4 G4 G4:1.5 D4:0.5 D4 D5 C#5 D5 E5 A4 D5:3 G4 E5:1.5 E5:0.5 D5 C5 C5:1.5 B4:0.5 B4 C5 D5 B4 A4 G4 C5:3 C5 C5:1.5 A4:0.5 A4 C5 C5:1.5 G4:0.5 G4 G4 A4 C5 G4 D5 C5:3'],
-    ['God Save the King', 'Traditional (England, 18th century)', HYMN, 84, '3/4', 'G', 0,
+    ['United Kingdom: God Save the King', 'Traditional (England, published 1745)', ANTH, 84, '3/4', 'G', 0,
       'G4 G4 A4 F#4:1.5 G4:0.5 A4 B4 B4 C5 B4:1.5 A4:0.5 G4 A4 G4 F#4 G4:3 D5 D5 D5 D5:1.5 C5:0.5 B4 C5 C5 C5 C5:1.5 B4:0.5 A4 B4 C5:0.5 B4:0.5 A4:0.5 G4:0.5 B4:1.5 C5:0.5 D5 E5:0.5 C5:0.5 B4 A4 G4:3'],
-    ['La Marseillaise', 'Claude-Joseph Rouget de Lisle (1792)', HYMN, 100, '4/4', 'G', 1,
+    ['France: La Marseillaise', 'Claude-Joseph Rouget de Lisle (1792)', ANTH, 100, '4/4', 'G', 1,
       'D4:0.75 D4:0.25 G4 G4 A4 A4 D5:1.5 B4:0.5 G4:0.75 G4:0.25 B4:0.75 G4:0.25 E4 C5:2 A4:0.75 F#4:0.25 G4:2 r:2'],
-    ['The Star-Spangled Banner', 'John Stafford Smith (c. 1773)', HYMN, 90, '3/4', 'C', 1,
+    ['United States: The Star-Spangled Banner', 'John Stafford Smith (c. 1773)', ANTH, 90, '3/4', 'C', 1,
       'G4:0.75 E4:0.25 C4 E4 G4 C5:2 E5:0.75 D5:0.25 C5 E4 F#4 G4:2 G4:0.5 G4:0.5 E5:1.5 D5:0.5 C5 B4:2 A4:0.5 B4:0.5 C5 C5 G4 E4 C4'],
-    ['O Canada', 'Calixa Lavallée (1880)', HYMN, 84, '4/4', 'C', 0,
+    ['Canada: O Canada', 'Calixa Lavallée (1880)', ANTH, 84, '4/4', 'C', 0,
       'E4:2 G4:1.5 G4:0.5 C4:3 D4 E4 F4 G4 A4 D4:3 r E4:1.5 F#4:0.5 G4 A4 B4 C5 D5:3'],
 
     // ---------- Classical themes ----------
@@ -233,6 +233,13 @@ MMV.LIBRARY = (function () {
       'D4:0.25 D#4:0.25 E4:0.25 C5:0.5 E4:0.25 C5:0.5 E4:0.25 C5:1.25 C5:0.25 D5:0.25 D#5:0.25 E5:0.25 C5:0.25 D5:0.25 E5:0.5 B4:0.25 D5:0.5 C5:1.5'],
     ['Can-Can (Orpheus in the Underworld)', 'Jacques Offenbach (1858)', DANCE, 120, '2/4', 'C', 0,
       'C4:2 D4:0.25 F4:0.25 E4:0.25 D4:0.25 G4:0.5 G4:0.5 G4:0.25 A4:0.25 E4:0.25 F4:0.25 D4:0.5 D4:0.5 D4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 C5:0.25 B4:0.25 A4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:1'],
+    // ---------- National anthems (music in the public domain; see songs/ANTHEMS-SOURCES.md) ----------
+    ['Japan: Kimigayo', 'Hayashi Hiromori and Oku Yoshiisa, harmonised by Franz Eckert (1880)', ANTH, 100, '4/4', null, 0,
+      'D4:2 C4:2 D4:2 E4:2 G4:2 E4:2 D4:4 E4:2 G4:2 A4 G4 A4:2 D5:2 B4:2 A4:2 G4:2 E4:2 G4:2 A4:4 D5:2 C5:2 D5:4 E4:2 G4:2 A4:2 G4:2 E4 G4:3 D4:4 A4:2 C5:2 D5:4 C5:2 D5:2 A4 G4 A4:2 G4:2 A4 G4 E4:2 D4:4'],
+    ['Israel: Hatikvah (first section)', 'Samuel Cohen, after a folk melody (1888)', ANTH, 76, '4/4', 'Dm', 0,
+      'D4 E4 F4 G4 A4:2 A4:2 Bb4 A4 Bb4 D5 A4:4 G4:2 G4 G4 F4:2 F4:2 E4 D4 E4 F4 D4:4 D4 E4 F4 G4 A4:2 A4:2 Bb4 A4 Bb4 D5 A4:4 G4:2 G4 G4 F4:2 F4:2 E4 D4 E4 F4 D4:4'],
+    ['European Union: Anthem of Europe (Ode to Joy)', 'Ludwig van Beethoven (1824)', ANTH, 108, '4/4', 'D', 0,
+      'F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4:1.5 E4:0.5 E4:2 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4:1.5 D4:0.5 D4:2 E4 E4 F#4 D4 E4 F#4:0.5 G4:0.5 F#4 D4 E4 F#4:0.5 G4:0.5 F#4 E4 D4 E4 A3:2 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4:1.5 D4:0.5 D4:2'],
     ['Taps', 'Daniel Butterfield (1862)', DANCE, 60, '4/4', 'C', 1,
       'G4:0.75 G4:0.25 C5:3 G4:0.75 C5:0.25 E5:3 G4:0.5 C5:0.5 E5 G4:0.5 C5:0.5 E5 G4:0.5 C5:0.5 E5:3 C5:0.75 E5:0.25 G5:3 E5 C5 G4:2 G4:0.75 G4:0.25 C5:4'],
     ['Westminster Quarters (clock chimes)', 'Traditional (Cambridge, 1793)', DANCE, 72, '4/4', null, 0,
