@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerophone · Math ↔ Music</title>
+<meta name="claude:search" content="A browser app that turns MIDI files, MusicXML sheet music or audio it listens to into animated mathematical curves: a function graph where every note is a formula, sums of sines, Lissajous figures, polar roses, Fourier epicycles, a pitch-time graph and a pitch spiral. You pick colours, line width and length, set how many times it repeats and record the animation as a video. It also turns a typed function y = f(x), or a list of numbers like the digits of pi, into a melody you can play, watch and save as a MIDI file, with a tap-to-play reel view and a library of over 1,500 public-domain songs.">
+<meta name="description" content="Visualize music as mathematical functions and turn number sequences into music. Import MIDI or MusicXML, customize the curves, replay and export video.">
+<meta name="author" content="Albus D Hoang">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Numerophone <small class="sub">Math <span class="arrow">↔</span> Music</small></h1>
+    <p>Hear a function, see a melody. Load a MIDI file or a score, or start from a list of numbers.</p>
+  </div>
+  <div class="load">
+    <label class="btn primary" for="file">Open a music file</label>
+    <input id="file" type="file" accept=".mid,.midi,.kar,.rmi,.musicxml,.xml,.mxl,audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.opus,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml" hidden>
+    <button class="btn" id="sampleBtn" type="button">Play a sample</button>
+    <button class="btn" id="libBtn" type="button">Song library</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-col" aria-label="Visualization">
+    <div class="stage" id="stage">
+      <canvas id="canvas" width="1080" height="1440" aria-label="Animated visualization of the music"></canvas>
+      <div class="drop" id="drop" hidden>Drop a .mid, .musicxml or .mxl file</div>
+      <div class="rec" id="recBadge" hidden>Recording</div>
+      <div class="rec live" id="liveBadge" hidden>Listening</div>
+    </div>
+    <div class="yt" id="ytBox" hidden></div>
+    <div class="transport">
+      <button class="btn round primary" id="playBtn" type="button" aria-label="Play">Play</button>
+      <button class="btn round" id="stopBtn" type="button" aria-label="Stop">Stop</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="transport second">
+      <label>Repeat
+        <select id="loops">
+          <option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option>
+          <option value="4">4 times</option><option value="5">5 times</option><option value="10">10 times</option><option value="0">Forever</option>
+        </select>
+      </label>
+      <label>Gap between repeats
+        <select id="gap"><option value="0">none</option><option value="0.6" selected>0.6 s</option><option value="1.5">1.5 s</option><option value="3">3 s</option></select>
+      </label>
+      <label>Speed
+        <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </label>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+      <button class="btn primary" id="reelBtn" type="button">Reel view</button>
+      <button class="btn" id="fullBtn" type="button">Full screen</button>
+    </div>
+    <label class="titleRow">Title on screen <input id="titleQuick" type="text" maxlength="80" placeholder="Uses the song name" autocomplete="off"></label>
+    <p class="songinfo" id="songInfo">No music loaded yet. Open a file, play the sample, or make a melody from numbers.</p>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <aside class="panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-style" aria-selected="true" aria-controls="pane-style" type="button">Style</button>
+      <button role="tab" id="tab-music" aria-selected="false" aria-controls="pane-music" type="button">Music</button>
+      <button role="tab" id="tab-numbers" aria-selected="false" aria-controls="pane-numbers" type="button">Math → music</button>
+      <button role="tab" id="tab-export" aria-selected="false" aria-controls="pane-export" type="button">Export</button>
+    </div>
+
+    <div class="pane" id="pane-style" role="tabpanel" aria-labelledby="tab-style">
+      <label class="full">Title on screen <input id="titleText" type="text" maxlength="80" placeholder="Uses the song name" autocomplete="off"></label>
+      <label class="full">Visual
+        <select id="mode"></select>
+      </label>
+      <p class="hint" id="modeHint"></p>
+      <div class="presets" id="stylePresets"></div>
+      <div class="grid">
+        <label>Colour by
+          <select id="colorMode">
+            <option value="classic">Instrument (red, blue, green, black)</option>
+            <option value="pitch">Pitch (12 hues)</option>
+            <option value="track">Track</option>
+            <option value="gradient">Low → high gradient</option>
+            <option value="single">One colour</option>
+          </select>
+        </label>
+        <label>Hue shift <input id="hue" type="range" min="0" max="359" step="1" value="0"></label>
+        <label>Colour 1 <input id="color1" type="color" value="#ff4a1c"></label>
+        <label>Colour 2 <input id="color2" type="color" value="#2ec5ff"></label>
+        <label>Background <input id="bg" type="color" value="#ebebea"></label>
+        <label>Text colour <input id="labelColor" type="color" value="#111111"></label>
+        <label>Line width <output id="widthOut">4</output><input id="width" type="range" min="1" max="24" step="0.5" value="4"></label>
+        <label>Glow <output id="glowOut">8</output><input id="glow" type="range" min="0" max="40" step="1" value="8"></label>
+        <label>Trail <output id="trailOut">0.6</output><input id="trail" type="range" min="0" max="0.95" step="0.05" value="0.6"></label>
+        <label>Length <output id="lengthOut">6</output><input id="length" type="range" min="1" max="20" step="0.5" value="6"></label>
+        <label>Size <output id="scaleOut">1</output><input id="scale" type="range" min="0.3" max="1.6" step="0.05" value="1"></label>
+        <label>Motion <output id="spinOut">1</output><input id="spin" type="range" min="0" max="4" step="0.1" value="1"></label>
+        <label>Detail <output id="detailOut">600</output><input id="detail" type="range" min="150" max="2000" step="50" value="600"></label>
+      </div>
+      <p class="hint" id="lengthHint"></p>
+      <div class="checks">
+        <label><input id="labels" type="checkbox" checked> Show formulas and labels</label>
+        <label><input id="components" type="checkbox" checked> Show each sine (sum of sines)</label>
+        <label><input id="fifths" type="checkbox"> Circle of fifths (spiral)</label>
+        <label><input id="showTitle" type="checkbox" checked> Show title</label>
+        <label><input id="credit" type="checkbox" checked> Show credit line</label>
+      </div>
+      <label class="full">Credit line <input id="creditText" type="text" value="© Albus D Hoang" maxlength="80"></label>
+      <button class="btn small" id="resetStyle" type="button">Reset style</button>
+    </div>
+
+    <div class="pane" id="pane-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+      <p>Open a <strong>MIDI</strong> file (.mid) or sheet music as <strong>MusicXML</strong> (.musicxml, .xml or compressed .mxl). MuseScore, Finale, Sibelius, Dorico and Noteflight can all export MusicXML. You can also drop a file on the picture.</p>
+      <h3>Listen to audio</h3>
+      <p class="hint">For music you only have as sound, such as an MP3 or a song on YouTube. The app finds the strongest pitches as it listens, so the notes are a rough guide, not an exact score.</p>
+      <div class="row">
+        <label class="btn" for="audioFile">Open an audio file</label>
+        <input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.opus" hidden>
+        <button class="btn" id="micBtn" type="button">Listen with microphone</button>
+        <button class="btn" id="tabBtn" type="button">Share a tab’s sound</button>
+        <button class="btn primary" id="stopLive" type="button" hidden>Stop listening</button>
+      </div>
+      <h3>Music from YouTube</h3>
+      <label class="full">YouTube link <input id="ytUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false"></label>
+      <div class="row"><button class="btn" id="ytBtn" type="button">Show the video</button></div>
+      <p class="hint" id="ytHint"></p>
+      <label class="full">Sound
+        <select id="instrument"></select>
+      </label>
+      <h3>Tracks</h3>
+      <p class="hint">Untick “show” to hide a track from the picture and “hear” to mute it.</p>
+      <div id="tracks" class="tracks"><p class="hint">No tracks yet.</p></div>
+      <h3>Song library</h3>
+      <p class="hint">1,561 songs: 100 traditional songs and classical themes written out note by note, plus 1,461 nineteenth-century art songs from the <a href="https://musescore.com/openscore-lieder-corpus" target="_blank" rel="noopener">OpenScore Lieder Corpus</a> (CC0). All are public domain. Tap a song to play it.</p>
+      <div class="libbar">
+        <input id="libSearch" type="search" placeholder="Search 1,561 songs by title or composer" autocomplete="off" aria-label="Search the song library">
+        <select id="libGroup" aria-label="Song group"><option value="">All groups</option></select>
+      </div>
+      <label class="inline"><input id="libAcc" type="checkbox" checked> Add a simple accompaniment</label>
+      <div id="libList" class="liblist" role="list"></div>
+      <h3>Demos</h3>
+      <div class="presets" id="samples"></div>
+    </div>
+
+    <div class="pane" id="pane-numbers" role="tabpanel" aria-labelledby="tab-numbers" hidden>
+      <h3>A function you can hear</h3>
+      <label class="full">y = f(x) <input id="fExpr" type="text" value="sin(x) + sin(3*x)/3" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <div class="presets" id="fPresets"></div>
+      <div class="fx">
+        <label>x from <input id="fFrom" type="text" value="0" spellcheck="false" autocapitalize="off"></label>
+        <label>x to <input id="fTo" type="text" value="4*pi" spellcheck="false" autocapitalize="off"></label>
+        <label>Number of notes <input id="fCount" type="number" min="4" max="1000" value="48"></label>
+        <label>Pitch
+          <select id="fPitch"><option value="scale">Nearest note of the scale</option><option value="exact">Exact pitch (smooth slide)</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="fPlay" type="button">Play the function</button>
+        <button class="btn" id="fSave" type="button">Save as MIDI</button>
+      </div>
+      <p class="hint">Higher y means a higher note. You can use + − * / ^, pi, e, sin, cos, tan, sqrt, abs, exp, log, floor and round. Scale, key, tempo, note length and octaves come from “My settings” below.</p>
+      <h3>Numbers → music</h3>
+      <label class="full">Start from
+        <select id="numSource">
+          <option value="custom">My own numbers</option>
+        </select>
+      </label>
+      <label class="full" id="numCountRow">How many numbers <input id="numCount" type="number" min="4" max="1000" value="64"></label>
+      <label class="full" id="numFormulaRow" hidden>Formula f(n), for n = 1, 2, 3, …
+        <input id="numFormula" type="text" value="round(7*sin(n/3) + 3*cos(n/7))" spellcheck="false">
+      </label>
+      <label class="full">Numbers
+        <textarea id="numText" rows="4" spellcheck="false">3 1 4 1 5 9 2 6 5 3 5 8 9 7 9 3 2 3 8 4 6 2 6 4 3 3 8 3 2 7 9 5</textarea>
+      </label>
+      <label class="inline"><input id="digitsOnly" type="checkbox"> Read every digit as its own number</label>
+      <div class="row">
+        <button class="btn primary" id="suggestBtn" type="button">Suggest music</button>
+        <button class="btn" id="makeBtn" type="button">Use my settings</button>
+      </div>
+      <div id="suggestions" class="suggestions"></div>
+      <details id="numDetails">
+        <summary>My settings</summary>
+        <div class="grid">
+          <label>Scale <select id="nScale"></select></label>
+          <label>Key
+            <select id="nKey">
+              <option value="0">C</option><option value="1">C♯</option><option value="2">D</option><option value="3">E♭</option><option value="4">E</option><option value="5">F</option>
+              <option value="6">F♯</option><option value="7">G</option><option value="8">A♭</option><option value="9">A</option><option value="10">B♭</option><option value="11">B</option>
+            </select>
+          </label>
+          <label>Number → note
+            <select id="nMapping">
+              <option value="direct">Number = scale step</option>
+              <option value="mod">Remainder (mod scale)</option>
+              <option value="range">Stretch min…max</option>
+              <option value="steps">Up/down steps</option>
+            </select>
+          </label>
+          <label>Rhythm
+            <select id="nRhythm">
+              <option value="even">Even</option>
+              <option value="parity">Odd = long, even = short</option>
+              <option value="pattern">Repeat a pattern</option>
+            </select>
+          </label>
+          <label>Pattern (in note lengths) <input id="nPattern" type="text" value="2 1 1"></label>
+          <label>Note length
+            <select id="nValue"><option value="0.0625">1/16</option><option value="0.125" selected>1/8</option><option value="0.25">1/4</option><option value="0.5">1/2</option></select>
+          </label>
+          <label>Tempo (BPM) <input id="nBpm" type="number" min="30" max="260" value="110"></label>
+          <label>Lowest octave <input id="nOctave" type="number" min="1" max="6" value="4"></label>
+          <label>Octaves used <input id="nOctaves" type="number" min="1" max="4" value="2"></label>
+          <label>Harmony
+            <select id="nHarmony"><option value="none">None</option><option value="drone">Drone</option><option value="chords">Chord per bar</option><option value="bass">Bass line</option></select>
+          </label>
+          <label>Max notes <input id="nMax" type="number" min="4" max="2000" value="400"></label>
+          <label class="inline"><input id="nZeroRest" type="checkbox"> 0 = rest</label>
+        </div>
+      </details>
+    </div>
+
+    <div class="pane" id="pane-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+      <div class="grid">
+        <label>Shape
+          <select id="aspect"><option value="3:4" selected>Phone 3:4 (upright)</option><option value="4:3">Phone 4:3 (sideways)</option><option value="9:16">Tall 9:16 (Reels, TikTok)</option><option value="4:5">Portrait 4:5</option><option value="1:1">Square 1:1</option><option value="16:9">Wide 16:9</option></select>
+        </label>
+        <label>Quality
+          <select id="res"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option></select>
+        </label>
+        <label>Frames per second
+          <select id="fps"><option value="30">30</option><option value="60">60</option></select>
+        </label>
+        <label>Video format <select id="vformat"></select></label>
+      </div>
+      <label class="inline"><input id="withAudio" type="checkbox" checked> Include the sound</label>
+      <p class="hint">The video records in real time while the music plays, including every repeat you chose (Repeat: <span id="loopsEcho">1 time</span>). Keep this tab open and in front until it finishes.</p>
+      <div class="row">
+        <button class="btn primary" id="recBtn" type="button">Record video</button>
+        <button class="btn" id="cancelRec" type="button" hidden>Stop and save</button>
+      </div>
+      <div class="progress" id="recProgress" hidden><div id="recBar"></div></div>
+      <h3>Other files</h3>
+      <div class="row">
+        <button class="btn" id="pngBtn" type="button">Save this frame (PNG)</button>
+        <button class="btn" id="midBtn" type="button">Save as MIDI</button>
+      </div>
+      <p class="hint" id="exportNote"></p>
+    </div>
+  </aside>
+</main>
+
+<button class="reelExit" id="reelExit" type="button" hidden>Exit reel view</button>
+<footer class="foot">
+  <p><a href="https://hoanganhduc.com/">© Albus D Hoang</a>. Everything runs in your browser; your files are not uploaded anywhere. Art songs from the <a href="https://musescore.com/openscore-lieder-corpus">OpenScore Lieder Corpus</a>, released under CC0.</p>
+</footer>
+
+<script src="js/midi.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/musicxml.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/numbers.js"></script>
+<script src="js/live.js"></script>
+<script src="js/library.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
