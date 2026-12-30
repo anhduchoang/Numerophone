@@ -24,7 +24,7 @@
   var DEFAULTS = {
     mode: 'graph', colorMode: 'classic', hue: 0, color1: '#ff4a1c', color2: '#2ec5ff', bg: '#ebebea', labelColor: '#111111',
     width: 2.5, glow: 0, trail: 0, length: 4, scale: 1, spin: 1, detail: 600,
-    labels: true, components: true, fifths: false, showTitle: true, credit: true, creditText: '© Albus D Hoang'
+    labels: true, components: true, fifths: false, showTitle: true, credit: true, creditText: 'Math & Music © Albus D Hoang'
   };
   var MODE_LEN = { graph: 4, fplot: 4, wave: 3, lissajous: 6, rose: 8, epicycles: 6, roll: 8, spiral: 4 };
   var GRAPH_LOOK = { bg: '#ebebea', labelColor: '#111111', colorMode: 'classic', glow: 0, trail: 0, width: 2.5 };
@@ -38,7 +38,8 @@
   ];
   var opts = Object.assign({}, DEFAULTS, { hidden: {} });
   try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved) Object.keys(DEFAULTS).forEach(function (k) { if (k in saved) opts[k] = saved[k]; }); } catch (e) { /* storage unavailable */ }
-  if (/A\.-D\. Hoang/.test(opts.creditText || '')) opts.creditText = DEFAULTS.creditText;
+  // older default credits move to the current one; a credit the person typed stays
+  if (/A\.-D\. Hoang/.test(opts.creditText || '') || opts.creditText === '© Albus D Hoang') opts.creditText = DEFAULTS.creditText;
   function persist() { try { var o = {}; Object.keys(DEFAULTS).forEach(function (k) { o[k] = opts[k]; }); localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) { /* ignore */ } }
 
   var NUM_KEYS = ['hue', 'width', 'glow', 'trail', 'length', 'scale', 'spin', 'detail'];

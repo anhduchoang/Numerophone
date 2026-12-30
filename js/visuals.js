@@ -164,6 +164,8 @@ MMV.Visuals = (function () {
 
   Visuals.prototype.text = function (ctx, lines, x, y, k, o, align) {
     if (!o.labels || !lines.length) return;
+    // formula blocks near the bottom move up so the centred credit line stays clear
+    if (o.credit && o.creditText && y > ctx.canvas.height * 0.6) y -= Math.max(0, y + lines.length * 36 * k - (ctx.canvas.height - 58 * k));
     ctx.font = this.font(k, 26);
     ctx.textAlign = align || 'left';
     ctx.textBaseline = 'top';
@@ -184,9 +186,9 @@ MMV.Visuals = (function () {
     }
     if (o.credit && o.creditText) {
       ctx.font = this.font(k, 22, 500);
-      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
       ctx.fillStyle = rgb(fg, 0.55);
-      ctx.fillText(o.creditText, W - 36 * k, H - 28 * k);
+      ctx.fillText(o.creditText, W / 2, H - 28 * k);
     }
   };
 
