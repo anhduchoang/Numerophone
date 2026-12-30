@@ -109,8 +109,8 @@ body.reel .msg{position:fixed;left:0;right:0;bottom:8px;text-align:center;color:
 .titleRow{flex-direction:row;align-items:center;gap:10px;margin-top:12px;color:var(--soft);font-size:15px;max-width:640px}
 .titleRow input{flex:1}
 body.reel .titleRow{display:none!important}
-.libbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0}
-.libbar select{width:auto;max-width:46%}
+.libbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin:6px 0}
+.libbar select{width:100%}
 .liblist{display:grid;gap:4px;max-height:340px;overflow:auto;margin:6px 0 10px;padding-right:2px}
 .liblist button{display:grid;gap:1px;text-align:left;min-height:44px;padding:7px 10px;border:1.5px solid transparent;border-radius:7px;background:var(--field);color:var(--ink);font:500 15px/1.25 inherit;font-family:inherit;cursor:pointer}
 .liblist button:hover{border-color:var(--accent)}
