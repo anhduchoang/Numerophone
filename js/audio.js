@@ -95,6 +95,8 @@ MMV.Player = (function () {
   };
 
   Player.prototype.setSong = function (song) {
+    // a new song always starts from the top, even when one was playing
+    if (this.playing) { this.playing = false; clearInterval(this.timer); }
     this.stopAll();
     this.song = song;
     this.offset = 0;
