@@ -131,10 +131,8 @@ MMV.LIBRARY = (function () {
       'G4 G4:1.5 E4:0.5 E4 G4 G4:1.5 D4:0.5 D4 E4 F4 G4 A4 B4 G4:3 G4 G4:1.5 E4:0.5 E4 G4 G4:1.5 D4:0.5 D4 D5 C#5 D5 E5 A4 D5:3 G4 E5:1.5 E5:0.5 D5 C5 C5:1.5 B4:0.5 B4 C5 D5 B4 A4 G4 C5:3 C5 C5:1.5 A4:0.5 A4 C5 C5:1.5 G4:0.5 G4 G4 A4 C5 G4 D5 C5:3'],
     ['United Kingdom: God Save the King', 'Traditional (England, published 1745)', ANTH, 84, '3/4', 'G', 0,
       'G4 G4 A4 F#4:1.5 G4:0.5 A4 B4 B4 C5 B4:1.5 A4:0.5 G4 A4 G4 F#4 G4:3 D5 D5 D5 D5:1.5 C5:0.5 B4 C5 C5 C5 C5:1.5 B4:0.5 A4 B4 C5:0.5 B4:0.5 A4:0.5 G4:0.5 B4:1.5 C5:0.5 D5 E5:0.5 C5:0.5 B4 A4 G4:3'],
-    ['France: La Marseillaise', 'Claude-Joseph Rouget de Lisle (1792)', ANTH, 100, '4/4', 'G', 1,
-      'D4:0.75 D4:0.25 G4 G4 A4 A4 D5:1.5 B4:0.5 G4:0.75 G4:0.25 B4:0.75 G4:0.25 E4 C5:2 A4:0.75 F#4:0.25 G4:2 r:2'],
-    ['United States: The Star-Spangled Banner', 'John Stafford Smith (c. 1773)', ANTH, 90, '3/4', 'C', 1,
-      'G4:0.75 E4:0.25 C4 E4 G4 C5:2 E5:0.75 D5:0.25 C5 E4 F#4 G4:2 G4:0.5 G4:0.5 E5:1.5 D5:0.5 C5 B4:2 A4:0.5 B4:0.5 C5 C5 G4 E4 C4'],
+
+
     ['Canada: O Canada', 'Calixa Lavallée (1880)', ANTH, 84, '4/4', 'C', 0,
       'E4:2 G4:1.5 G4:0.5 C4:3 D4 E4 F4 G4 A4 D4:3 r E4:1.5 F#4:0.5 G4 A4 B4 C5 D5:3'],
 

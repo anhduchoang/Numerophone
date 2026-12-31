@@ -323,6 +323,17 @@
 
   /* ---------- song library ---------- */
   var LIB = (MMV.LIBRARY || []).map(function (e) { return { kind: 'b', e: e, title: e.title, by: e.by, group: e.group }; });
+  // national anthems from openly licensed score files (js/anthems.js), placed after the written-out anthems
+  (function () {
+    var ANTHEM_GROUP = 'National anthems', at = 0;
+    LIB.forEach(function (x, i) { if (x.group === ANTHEM_GROUP) at = i + 1; });
+    var add = (MMV.ANTHEMS || []).map(function (r, i) { return { kind: 'a', i: i, title: r.title, by: r.by, group: ANTHEM_GROUP }; });
+    var anth = LIB.filter(function (x) { return x.group === ANTHEM_GROUP; }).concat(add).sort(function (a, b) { return a.title.localeCompare(b.title); });
+    var rest = LIB.filter(function (x) { return x.group !== ANTHEM_GROUP; });
+    var first = LIB.findIndex(function (x) { return x.group === ANTHEM_GROUP; });
+    if (first < 0) first = rest.length;
+    LIB = rest.slice(0, first).concat(anth, rest.slice(first));
+  })();
   var LIEDER_GROUP = 'Art songs, 19th century (OpenScore Lieder)';
   var lieder = null, liederState = 'idle', packs = {};
   var groups = [];
@@ -402,6 +413,12 @@
     if (b.dataset.k === 'b') {
       var e = MMV.LIBRARY[+b.dataset.i];
       try { setSong(MMV.librarySong(e, $('libAcc').checked), e.by); start(); }
+      catch (err) { say('This song could not be loaded: ' + err.message, true); }
+      return;
+    }
+    if (b.dataset.k === 'a') {
+      var r = MMV.ANTHEMS[+b.dataset.i];
+      try { setSong(decodeLied(r, r), r.by + '. ' + r.credit); start(); }
       catch (err) { say('This song could not be loaded: ' + err.message, true); }
       return;
     }

@@ -3,15 +3,22 @@
 The song library has a **National anthems** group. Only the melody is included, with no lyrics.
 An anthem is added only when its music is in the public domain. Each entry below gives the basis.
 
-## How these melodies were made
+## Where the notes come from
 
-Every melody here was written out by hand, from memory, for Numerophone. None was copied from a
-score file. This is because no openly licensed anthem score collection could be reached from the
-build environment (Wikimedia Commons and similar sites were not reachable, and the anthem collections
-found on GitHub carry no licence). Most entries are the opening section of the anthem, not the
-whole piece. Please report any wrong note.
+Two anthems come from openly licensed score files on Wikimedia Commons, converted to Numerophone's
+format without changing any note:
+
+| Anthem | Commons file | Author | Licence |
+|---|---|---|---|
+| United States, The Star-Spangled Banner | [2 Star Spangled Banner.mid](https://commons.wikimedia.org/wiki/File:2_Star_Spangled_Banner.mid) | Hyacinth | Public domain (PDM) |
+| France, La Marseillaise | [Allons, enfants de la patrie.mid](https://commons.wikimedia.org/wiki/File:Allons,_enfants_de_la_patrie.mid) | Rabanus Flavus (Peter Gerloff), four-part setting | CC0 |
+
+The other six were written out by hand, from memory, for Numerophone, and are mostly the opening
+section of the anthem. Please report any wrong note.
 
 ## Included (8)
+
+Source: Commons for the United States and France, written from memory for the rest.
 
 | Country | Anthem | Music | Public domain because |
 |---|---|---|---|
@@ -46,4 +53,17 @@ could be reached, so they were not written out:
 - Netherlands, Wilhelmus (16th century); Poland, Mazurek Dąbrowskiego (1797); Italy, Il Canto degli Italiani (1847);
   Spain, Marcha Real (1761); Australia, Advance Australia Fair (1878); and many other 19th-century anthems
 
-With access to openly licensed scores (for example on Wikimedia Commons), many more can be added.
+## Found on Wikimedia Commons, not added yet
+
+Commons limits how often it answers requests from the build computer, so these files were found but
+could not be downloaded or checked yet:
+
+- Licence already read: Canada, O Canada (public domain file); Germany, Einigkeit und Recht (CC0 file)
+- Music in the public domain, licence still to be read: Czech Republic, Kde domov můj (1834);
+  Denmark, Der er et yndigt land (1835); Croatia, Lijepa naša domovino (1846); Malta, L-Innu Malti (1922);
+  Hungary, Himnusz (1844); Andorra, El Gran Carlemany (1921); Azerbaijan (1919); Tonga (1874);
+  El Salvador (1879); Taiwan, Three Principles of the People (1928); a Huế traditional tune from Vietnam
+
+Commons also has files for these, but their music is still under copyright, so they will stay out:
+Russia (1944), the Soviet Union (1944), Ethiopia (1992), Niger (1961), Nigeria (1960),
+Pakistan (1950), Morocco (1956), Laos (1941).
