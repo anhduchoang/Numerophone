@@ -6,6 +6,8 @@ MMV.Visuals = (function () {
   'use strict';
   // The credit line is always drawn, in a colour that contrasts with the background; it has no setting.
   var CREDIT = 'Math & Music © Albus D Hoang';
+  // A small watermark at the end of the x axis, also always drawn and with no setting.
+  var WATERMARK = 'Albus D Hoang';
   var TAU = Math.PI * 2;
   var C4 = 261.6256;
   var RELEASE = 0.35;
@@ -155,6 +157,7 @@ MMV.Visuals = (function () {
     var pitched = act.filter(function (x) { return !x.drum; });
     var fn = this[o.mode] || this.wave;
     this.title = st.title; this.customTitle = !!st.custom;
+    this.xAxisEnd = null; // views with an x axis set this to the axis's right end
     fn.call(this, ctx, W, H, k, st.t, o, pitched, act);
     this.overlay(ctx, W, H, k, st, o);
     ctx.restore();
@@ -192,6 +195,12 @@ MMV.Visuals = (function () {
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillStyle = lum > 0.5 ? 'rgba(17,17,17,0.72)' : 'rgba(245,245,245,0.78)';
     ctx.fillText(CREDIT, W / 2, H - 28 * k);
+    // watermark: under the end of the x axis, or in the bottom-right corner in views without one
+    ctx.font = this.font(k, 17, 500);
+    ctx.fillStyle = lum > 0.5 ? 'rgba(17,17,17,0.5)' : 'rgba(245,245,245,0.55)';
+    ctx.textAlign = 'right';
+    if (this.xAxisEnd) { ctx.textBaseline = 'top'; ctx.fillText(WATERMARK, Math.min(W - 10 * k, this.xAxisEnd.x), this.xAxisEnd.y + 46 * k); }
+    else { ctx.textBaseline = 'bottom'; ctx.fillText(WATERMARK, W - 24 * k, H - 28 * k); }
   };
 
 
@@ -300,6 +309,7 @@ MMV.Visuals = (function () {
     ctx.fillStyle = rgb(fg, 0.8);
     ctx.font = 'italic ' + Math.round(26 * k) + 'px "Times New Roman", Georgia, serif';
     ctx.textAlign = 'center'; ctx.fillText('x', right + 22 * k, y0 + 30 * k); ctx.fillText('y', x0, top - 38 * k);
+    this.xAxisEnd = { x: right + 26 * k, y: y0 };
     // collect this page's notes, top voice per track
     var notes = s.notes;
     var tEnd = Math.min(t, p0 + L);
@@ -398,6 +408,7 @@ MMV.Visuals = (function () {
     ctx.beginPath(); ctx.moveTo(ax, top - 30 * k); ctx.lineTo(ax - 6 * k, top - 16 * k); ctx.lineTo(ax + 6 * k, top - 16 * k); ctx.fill();
     ctx.font = 'italic ' + Math.round(26 * k) + 'px "Times New Roman", Georgia, serif'; ctx.textAlign = 'center'; ctx.fillStyle = rgb(fg, 0.8);
     ctx.fillText('x', right + 22 * k, ay + 30 * k); ctx.fillText('y', ax, top - 38 * k);
+    this.xAxisEnd = { x: right + 26 * k, y: ay };
     // the whole curve, faint
     var N = Math.max(300, Math.round(o.detail));
     var full = [], segs = [];
@@ -457,6 +468,7 @@ MMV.Visuals = (function () {
     // axis
     ctx.strokeStyle = rgb(hexToRgb(o.labelColor), 0.15); ctx.lineWidth = 1.5 * k;
     ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+    this.xAxisEnd = { x: W - 20 * k, y: cy };
     if (!comps.length) { this.text(ctx, ['f(x) = 0', 'silence'], 48 * k, H - 140 * k, k, o); return; }
     if (o.components) {
       comps.forEach(function (c) {
