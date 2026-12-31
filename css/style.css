@@ -102,7 +102,7 @@ body.reel .top,body.reel .panel,body.reel .foot,body.reel .transport,body.reel .
 body.reel .layout{display:block;padding:0;max-width:none}
 body.reel .stage{height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body.reel .stage canvas{max-height:100%;border-radius:0;box-shadow:none}
-body.reel .msg{position:fixed;left:0;right:0;bottom:8px;text-align:center;color:#fff;margin:0}
+body.reel .msg{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));text-align:center;color:#fff;margin:0;pointer-events:none;text-shadow:0 1px 3px #000}
 .reelExit{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;font:600 15px inherit;font-family:inherit;opacity:.35;transition:opacity .2s}
 .reelExit:hover,.reelExit:focus-visible{opacity:1}
 .fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:8px 0}
