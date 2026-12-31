@@ -4,6 +4,8 @@ var MMV = window.MMV || (window.MMV = {});
 
 MMV.Visuals = (function () {
   'use strict';
+  // The credit line is always drawn, in a colour that contrasts with the background; it has no setting.
+  var CREDIT = 'Math & Music © Albus D Hoang';
   var TAU = Math.PI * 2;
   var C4 = 261.6256;
   var RELEASE = 0.35;
@@ -165,7 +167,7 @@ MMV.Visuals = (function () {
   Visuals.prototype.text = function (ctx, lines, x, y, k, o, align) {
     if (!o.labels || !lines.length) return;
     // formula blocks near the bottom move up so the centred credit line stays clear
-    if (o.credit && o.creditText && y > ctx.canvas.height * 0.6) y -= Math.max(0, y + lines.length * 36 * k - (ctx.canvas.height - 58 * k));
+    if (y > ctx.canvas.height * 0.6) y -= Math.max(0, y + lines.length * 36 * k - (ctx.canvas.height - 58 * k));
     ctx.font = this.font(k, 26);
     ctx.textAlign = align || 'left';
     ctx.textBaseline = 'top';
@@ -184,12 +186,12 @@ MMV.Visuals = (function () {
       ctx.fillStyle = rgb(fg, 0.95);
       ctx.fillText(st.title, 48 * k, 40 * k);
     }
-    if (o.credit && o.creditText) {
-      ctx.font = this.font(k, 22, 500);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-      ctx.fillStyle = rgb(fg, 0.55);
-      ctx.fillText(o.creditText, W / 2, H - 28 * k);
-    }
+    var bgc = hexToRgb(o.bg || '#000000');
+    var lum = (0.2126 * bgc[0] + 0.7152 * bgc[1] + 0.0722 * bgc[2]) / 255;
+    ctx.font = this.font(k, 22, 500);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = lum > 0.5 ? 'rgba(17,17,17,0.72)' : 'rgba(245,245,245,0.78)';
+    ctx.fillText(CREDIT, W / 2, H - 28 * k);
   };
 
 

@@ -19,8 +19,8 @@ It runs entirely in the browser, so it can be hosted on GitHub Pages with no ser
   4. **Fourier epicycles**: every note is a rotating circle; the tip traces the path.
   5. **Pitch as a function p(t)**: a scrolling graph of pitch over time, one smooth curve per track.
   6. **Pitch spiral**: angle = note name, radius = octave, chords drawn as polygons (optional circle of fifths).
-- A title of your own at the top of the screen (it is also in the video), and the credit line “© Albus D Hoang”.
-- Style controls: colour by pitch, track, gradient or one colour; background and text colour; line width, glow, trail, length, size, motion and detail; formula labels, title and credit line; five quick presets.
+- A title of your own at the top of the screen (it is also in the video). The credit line “Math & Music © Albus D Hoang” is always shown, centred at the bottom of the picture and in every video; it has no setting.
+- Style controls: colour by pitch, track, gradient or one colour; background and text colour; line width, glow, trail, length, size, motion and detail; formula labels and title; five quick presets.
 - Playback with repeat count (1 to 10 times or forever), gap between repeats, speed and volume; per-track show and mute.
 
 **Listening to audio (including YouTube)**
